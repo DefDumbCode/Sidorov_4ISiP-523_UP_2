@@ -1,0 +1,105 @@
+﻿<Page x:Class="Sidorov_4ISiP_523_UP_2.Pages.CatalogPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:Sidorov_4ISiP_523_UP_2.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="500" d:DesignWidth="1240"
+      Title="CatalogPage">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="4*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel x:Name="SearchPanel" Orientation="Horizontal" VerticalAlignment="Center">
+            <Label Content="Поиск:" VerticalAlignment="Center" Margin="5 0 0 0" />
+            <TextBox x:Name="SearchTB" Height="35" Width="150" TextChanged="SearchTB_TextChanged"
+                     VerticalContentAlignment="Center"/>
+
+            <Label Content="Сортировать по: " VerticalAlignment="Center" Margin="5 0 0 0" />
+            <ComboBox x:Name="SortCb" Width="180" SelectionChanged="SortCb_SelectionChanged"/>
+
+            <Label Content="Скидка: " VerticalAlignment="Center" Margin="5 0 0 0" />
+            <ComboBox x:Name="SaleFilterCB" Width="180" SelectionChanged="SaleFilterCB_SelectionChanged"/>
+
+            <Button x:Name="CreateProductBtn" Content="Добавить товар" Margin="10 0" Click="CreateProductBtn_Click"/>
+
+        </StackPanel>
+
+        <ListBox Grid.Row="1" x:Name="ProductsLB" d:ItemsSource="{d:SampleData ItemCount=5}" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                 HorizontalContentAlignment="Stretch" MouseDoubleClick="ProductsLB_MouseDoubleClick">
+            <ListBox.ItemContainerStyle>
+                <Style TargetType="ListBoxItem">
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding HasBigDiscount}" Value="True">
+                            <Setter Property="Background" Value="#483D8B"/>
+                        </DataTrigger>
+
+                        <DataTrigger Binding="{Binding InStock}" Value="False">
+                            <Setter Property="Background" Value="Gray"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </ListBox.ItemContainerStyle>
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="4*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Image Source="{Binding PicturePath}" MaxWidth="120" MaxHeight="120"/>
+
+                        <StackPanel MinWidth="550" Grid.Column="1" Margin="10">
+                            <TextBlock Text="{Binding Title}" FontWeight="Bold"/>
+                            <TextBlock Text="{Binding Description, StringFormat=Описание товара: {0}}" TextWrapping="Wrap"/>
+                            <TextBlock Text="{Binding Manufacturers_.Name, StringFormat=Производитель: {0}}"/>
+                            <TextBlock Text="{Binding Sellers_.Name, StringFormat=Поставщик: {0}}"/>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{Binding Price, StringFormat=Цена: {0}}">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Foreground" Value="Black"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding HasDiscount}" Value="True">
+                                                    <Setter Property="TextDecorations" Value="Strikethrough"/>
+                                                    <Setter Property="Foreground" Value="Red"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                                <TextBlock Text="{Binding FinalPrice}" Foreground="Black" Margin="5 0">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding HasDiscount}" Value="True">
+                                                    <Setter Property="Visibility" Value="Visible"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </StackPanel>
+                            <TextBlock Text="{Binding Measurment, StringFormat=Единица измерения: {0}}"/>
+                            <TextBlock Text="{Binding StockAmount, StringFormat=Количество на складе: {0}}"/>
+                        </StackPanel>
+
+                        <Border MaxWidth="110" Grid.Column="2">
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="Действующая скидка" TextWrapping="Wrap" TextAlignment="Center"/>
+                                <TextBlock Text="{Binding Sale}" TextWrapping="Wrap" TextAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+        
+    </Grid>
+</Page>
