@@ -63,35 +63,20 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
-    <Compile Include="BikerModel.Context.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>BikerModel.Context.tt</DependentUpon>
-    </Compile>
-    <Compile Include="BikerModel.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>BikerModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="BikerModel.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>BikerModel.edmx</DependentUpon>
-    </Compile>
     <Compile Include="Core.cs" />
     <Compile Include="Manufacturers_.cs">
-      <DependentUpon>BikerModel.tt</DependentUpon>
+      <DependentUpon>ToysModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\PvzView.cs" />
     <Compile Include="Models\ProductView.cs" />
-    <Compile Include="OrdersProducts_.cs">
-      <DependentUpon>BikerModel.tt</DependentUpon>
+    <Compile Include="OrderProducts_.cs">
+      <DependentUpon>ToysModel.tt</DependentUpon>
     </Compile>
     <Compile Include="OrderStatuses_.cs">
-      <DependentUpon>BikerModel.tt</DependentUpon>
+      <DependentUpon>ToysModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Orders_.cs">
-      <DependentUpon>BikerModel.tt</DependentUpon>
+      <DependentUpon>ToysModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Pages\CatalogPage.xaml.cs">
       <DependentUpon>CatalogPage.xaml</DependentUpon>
@@ -108,26 +93,41 @@
     <Compile Include="Pages\ProductEditWindow.xaml.cs">
       <DependentUpon>ProductEditWindow.xaml</DependentUpon>
     </Compile>
-    <Compile Include="ProductCategories_.cs">
-      <DependentUpon>BikerModel.tt</DependentUpon>
+    <Compile Include="PickupPoints_.cs">
+      <DependentUpon>ToysModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ProductsCategories_.cs">
+      <DependentUpon>ToysModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Products_.cs">
-      <DependentUpon>BikerModel.tt</DependentUpon>
+      <DependentUpon>ToysModel.tt</DependentUpon>
     </Compile>
-    <Compile Include="PVZs_.cs">
-      <DependentUpon>BikerModel.tt</DependentUpon>
+    <Compile Include="Roles_.cs">
+      <DependentUpon>ToysModel.tt</DependentUpon>
     </Compile>
-    <Compile Include="Sellers_.cs">
-      <DependentUpon>BikerModel.tt</DependentUpon>
+    <Compile Include="Suppliers_.cs">
+      <DependentUpon>ToysModel.tt</DependentUpon>
     </Compile>
     <Compile Include="sysdiagrams.cs">
-      <DependentUpon>BikerModel.tt</DependentUpon>
+      <DependentUpon>ToysModel.tt</DependentUpon>
     </Compile>
-    <Compile Include="UserRoles_.cs">
-      <DependentUpon>BikerModel.tt</DependentUpon>
+    <Compile Include="ToysModel.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ToysModel.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ToysModel.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ToysModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ToysModel.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ToysModel.edmx</DependentUpon>
     </Compile>
     <Compile Include="Users_.cs">
-      <DependentUpon>BikerModel.tt</DependentUpon>
+      <DependentUpon>ToysModel.tt</DependentUpon>
     </Compile>
     <Page Include="Dictionary.xaml">
       <SubType>Designer</SubType>
@@ -191,17 +191,17 @@
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
-    <EntityDeploy Include="BikerModel.edmx">
-      <Generator>EntityModelCodeGenerator</Generator>
-      <LastGenOutput>BikerModel.Designer.cs</LastGenOutput>
-    </EntityDeploy>
-    <None Include="BikerModel.edmx.diagram">
-      <DependentUpon>BikerModel.edmx</DependentUpon>
-    </None>
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <EntityDeploy Include="ToysModel.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>ToysModel.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <None Include="ToysModel.edmx.diagram">
+      <DependentUpon>ToysModel.edmx</DependentUpon>
     </None>
   </ItemGroup>
   <ItemGroup>
@@ -227,15 +227,15 @@
     <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="BikerModel.Context.tt">
+    <Content Include="ToysModel.Context.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
-      <DependentUpon>BikerModel.edmx</DependentUpon>
-      <LastGenOutput>BikerModel.Context.cs</LastGenOutput>
+      <DependentUpon>ToysModel.edmx</DependentUpon>
+      <LastGenOutput>ToysModel.Context.cs</LastGenOutput>
     </Content>
-    <Content Include="BikerModel.tt">
+    <Content Include="ToysModel.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
-      <DependentUpon>BikerModel.edmx</DependentUpon>
-      <LastGenOutput>BikerModel.cs</LastGenOutput>
+      <DependentUpon>ToysModel.edmx</DependentUpon>
+      <LastGenOutput>ToysModel.cs</LastGenOutput>
     </Content>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

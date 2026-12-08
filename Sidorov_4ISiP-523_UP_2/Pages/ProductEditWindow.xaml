@@ -20,7 +20,7 @@
 
             <StackPanel Orientation="Horizontal" Margin="0 5">
                 <TextBlock Text="Категория товара:"/>
-                <ComboBox x:Name="CategoriesCB" Width="200" DisplayMemberPath="Category" SelectedValuePath="Id" Margin="5 0 10 0"
+                <ComboBox x:Name="CategoriesCB" Width="200" DisplayMemberPath="CategoryName" SelectedValuePath="Id" Margin="5 0 10 0"
                           SelectionChanged="CategoriesCB_SelectionChanged"/>
             </StackPanel>
 
@@ -39,7 +39,7 @@
             <TextBox x:Name="PriceTB" TextChanged="ProdNameTB_TextChanged"/>
 
             <TextBlock Text="Размер скидки (%):"/>
-            <TextBox x:Name="SaleTB" TextChanged="ProdNameTB_TextChanged"/>
+            <TextBox x:Name="DiscountTB" TextChanged="ProdNameTB_TextChanged"/>
 
             <TextBlock Text="Единица измерения:"/>
             <TextBox x:Name="MeasureTB" TextChanged="ProdNameTB_TextChanged"/>
@@ -48,7 +48,7 @@
             <TextBox x:Name="AmountTB" TextChanged="ProdNameTB_TextChanged"/>
 
             <TextBlock Text="Путь к изображению:"/>
-            <TextBox x:Name="PhotoPathTB" TextChanged="ProdNameTB_TextChanged"/>
+            <TextBox x:Name="ImageTB" TextChanged="ProdNameTB_TextChanged"/>
 
             <Image Source="{Binding PicturePath}" Width="150" Height="100"/>
 

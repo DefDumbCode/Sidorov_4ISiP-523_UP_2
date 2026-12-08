@@ -22,7 +22,7 @@ namespace Sidorov_4ISiP_523_UP_2.Pages
         private readonly Orders_ _order;
         private readonly bool _isNewOrder;
         private readonly int _orderId;
-        private readonly List<PVZs_> pvzs = Core.Context.PVZs_.ToList();
+        private readonly List<PickupPoints_> pvzs = Core.Context.PickupPoints_.ToList();
         private readonly List<OrderStatuses_> orderStatuses = Core.Context.OrderStatuses_.ToList();
         private bool saved = false;
         public OrderEditWindow(Orders_ order)
@@ -44,11 +44,11 @@ namespace Sidorov_4ISiP_523_UP_2.Pages
             else
             {
                 _order = order;
-                CodeTB.Text = _order.RecievieCode.ToString();
-                PVZsCB.SelectedItem = _order.PVZs_;
+                CodeTB.Text = _order.Code.ToString();
+                PVZsCB.SelectedItem = _order.PickupPoints_;
                 OrderStatusesCB.SelectedItem = _order.OrderStatuses_;
                 OrderDatePicker.SelectedDate = _order.OrderDate;
-                DeliverDatePicker.SelectedDate = _order.DeliveryDate;
+                DeliverDatePicker.SelectedDate = _order.DeliverDate;
                 saved = true;
             }
         }
@@ -101,15 +101,15 @@ namespace Sidorov_4ISiP_523_UP_2.Pages
             }
 
             _order.ID = _orderId;
-            _order.OrderDate = OrderDatePicker.SelectedDate;
-            _order.DeliveryDate = DeliverDatePicker.SelectedDate ?? DateTime.Now.AddDays(14);
-            _order.PVZID = (PVZsCB.SelectedItem as PVZs_).ID;
-            _order.RecievieCode = code;
-            _order.StatusID = (OrderStatusesCB.SelectedItem as OrderStatuses_).ID;
+            _order.OrderDate = OrderDatePicker.SelectedDate ?? DateTime.Now;
+            _order.DeliverDate = DeliverDatePicker.SelectedDate ?? DateTime.Now.AddDays(14);
+            _order.PickupPointID = (PVZsCB.SelectedItem as PickupPoints_).ID;
+            _order.Code = code;
+            _order.OrderStatusID = (OrderStatusesCB.SelectedItem as OrderStatuses_).ID;
 
             if (_isNewOrder)
             {
-                _order.UserID = MainWindow.user.ID;
+                _order.ClientID = MainWindow.user.ID;
                 Core.Context.Orders_.Add( _order );
             }
             Core.Context.SaveChanges();
@@ -143,10 +143,10 @@ namespace Sidorov_4ISiP_523_UP_2.Pages
                 return;
             }
 
-            var delList = _order.OrdersProducts_.ToList();
-            foreach(OrdersProducts_ orderProds in delList)
+            var delList = _order.OrderProducts_.ToList();
+            foreach(OrderProducts_ orderProds in delList)
             {
-                Core.Context.OrdersProducts_.Remove(orderProds);
+                Core.Context.OrderProducts_.Remove(orderProds);
             }
 
             Core.Context.Orders_.Remove(_order);

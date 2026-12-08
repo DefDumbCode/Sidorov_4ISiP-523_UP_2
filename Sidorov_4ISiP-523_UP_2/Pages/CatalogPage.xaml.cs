@@ -21,7 +21,7 @@ namespace Sidorov_4ISiP_523_UP_2.Pages
     public partial class CatalogPage : Page
     {
         private static List<Products_> products = Core.Context.Products_.ToList();
-        private static List<string> saleFilters = new List<string>() { "Все диапазоны", "0-11,99%", "12-18,99%", "19% и более" };
+        private static List<string> DiscountFilters = new List<string>() { "Все диапазоны", "0-11,99%", "12-18,99%", "19% и более" };
         private static List<string> sortOptions = new List<string>() { "Количеству на складе", "Цене", "Скидке" };
         private bool productEditing = false;
         public CatalogPage()
@@ -40,8 +40,8 @@ namespace Sidorov_4ISiP_523_UP_2.Pages
                 CreateProductBtn.Visibility = Visibility.Collapsed;
             }
             ProductsLB.ItemsSource = products;
-            SaleFilterCB.ItemsSource = saleFilters;
-            SaleFilterCB.SelectedIndex = 0;
+            DiscountFilterCB.ItemsSource = DiscountFilters;
+            DiscountFilterCB.SelectedIndex = 0;
             SortCb.ItemsSource = sortOptions;
             SortCb.SelectedIndex = 0;
         }
@@ -56,7 +56,7 @@ namespace Sidorov_4ISiP_523_UP_2.Pages
             Search();
         }
 
-        private void SaleFilterCB_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        private void DiscountFilterCB_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             Search();
         }
@@ -64,18 +64,18 @@ namespace Sidorov_4ISiP_523_UP_2.Pages
         public void Search()
         {
             var filteredProducts = products;
-            if (SaleFilterCB != null)
+            if (DiscountFilterCB != null)
             {
-                switch (SaleFilterCB.SelectedItem)
+                switch (DiscountFilterCB.SelectedItem)
                 {
                     case "0-11,99%":
-                        filteredProducts = filteredProducts.Where(p => p.Sale < 12).ToList();
+                        filteredProducts = filteredProducts.Where(p => p.Discount < 12).ToList();
                         break;
                     case "12-18,99%":
-                        filteredProducts = filteredProducts.Where(p => p.Sale < 19).ToList();
+                        filteredProducts = filteredProducts.Where(p => p.Discount < 19).ToList();
                         break;
                     case "19% и более":
-                        filteredProducts = filteredProducts.Where(p => p.Sale >= 19).ToList();
+                        filteredProducts = filteredProducts.Where(p => p.Discount >= 19).ToList();
                         break;
                     default:
                         break;
@@ -88,9 +88,9 @@ namespace Sidorov_4ISiP_523_UP_2.Pages
                 filteredProducts = filteredProducts.Where(p => p.Article.ToLower().Contains(search) ||
                     p.Name.ToLower().Contains(search) ||
                     p.Measurment.ToLower().Contains(search) ||
-                    p.Sellers_.Name.ToLower().Contains(search) ||
+                    p.Suppliers_.Name.ToLower().Contains(search) ||
                     p.Manufacturers_.Name.ToLower().Contains(search) ||
-                    p.ProductCategories_.Category.ToLower().Contains(search) ||
+                    p.ProductsCategories_.CategoryName.ToLower().Contains(search) ||
                     p.Description.ToLower().Contains(search) ||
                     p.PicturePath.ToLower().Contains(search)
                     ).ToList();
@@ -107,7 +107,7 @@ namespace Sidorov_4ISiP_523_UP_2.Pages
                         filteredProducts = filteredProducts.OrderBy(p => p.FinalPrice).ToList();
                         break;
                     case "Скидке":
-                        filteredProducts = filteredProducts.OrderByDescending(p => p.Sale).ToList();
+                        filteredProducts = filteredProducts.OrderByDescending(p => p.Discount).ToList();
                         break;
                 }
             }

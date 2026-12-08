@@ -17,22 +17,22 @@ namespace Sidorov_4ISiP_523_UP_2
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public Orders_()
         {
-            this.OrdersProducts_ = new HashSet<OrdersProducts_>();
+            this.OrderProducts_ = new HashSet<OrderProducts_>();
         }
     
         public int ID { get; set; }
-        public Nullable<System.DateTime> OrderDate { get; set; }
-        public System.DateTime DeliveryDate { get; set; }
-        public int PVZID { get; set; }
-        public int UserID { get; set; }
-        public int RecievieCode { get; set; }
-        public int StatusID { get; set; }
+        public System.DateTime OrderDate { get; set; }
+        public System.DateTime DeliverDate { get; set; }
+        public int PickupPointID { get; set; }
+        public int ClientID { get; set; }
+        public int Code { get; set; }
+        public int OrderStatusID { get; set; }
         public string Article { get; set; }
     
-        public virtual OrderStatuses_ OrderStatuses_ { get; set; }
-        public virtual PVZs_ PVZs_ { get; set; }
-        public virtual Users_ Users_ { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<OrdersProducts_> OrdersProducts_ { get; set; }
+        public virtual ICollection<OrderProducts_> OrderProducts_ { get; set; }
+        public virtual OrderStatuses_ OrderStatuses_ { get; set; }
+        public virtual PickupPoints_ PickupPoints_ { get; set; }
+        public virtual Users_ Users_ { get; set; }
     }
 }

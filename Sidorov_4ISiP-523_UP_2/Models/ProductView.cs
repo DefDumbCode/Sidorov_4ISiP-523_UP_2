@@ -11,26 +11,26 @@ namespace Sidorov_4ISiP_523_UP_2
     {
         public string PicturePath { get
             {
-                if (string.IsNullOrWhiteSpace(PhotoPath))
+                if (string.IsNullOrWhiteSpace(Image))
                 {
                     return $"{Environment.CurrentDirectory}/Images/picture.png";
                 }
-                return $"{Environment.CurrentDirectory}/Images/{PhotoPath}";
+                return $"{Environment.CurrentDirectory}/Images/{Image}";
             } 
         }
 
         public string Title { get 
             {
-                string title = ProductCategories_.Category + " | " + Name;
+                string title = ProductsCategories_.CategoryName + " | " + Name;
                 return title;
             } 
         }
 
-        public bool HasDiscount { get { return Sale > 0; } }
+        public bool HasDiscount { get { return Discount > 0; } }
                 
-        public bool HasBigDiscount { get { return Sale > 15; } }
+        public bool HasBigDiscount { get { return Discount > 17; } }
 
-        public double FinalPrice { get { return Price * (1 - Sale / 100); } }
+        public double FinalPrice { get { return Price * (1 - Discount / 100); } }
 
         public bool InStock { get { return StockAmount > 0; } }
     }

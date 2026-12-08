@@ -17,8 +17,8 @@ namespace Sidorov_4ISiP_523_UP_2.Pages
         private readonly bool _isNewProduct;
         private readonly int _prodId;
         private readonly List<Manufacturers_> manufacturers = Core.Context.Manufacturers_.ToList();
-        private readonly List<Sellers_> sellers = Core.Context.Sellers_.ToList();
-        private readonly List<ProductCategories_> productCategories = Core.Context.ProductCategories_.ToList();
+        private readonly List<Suppliers_> sellers = Core.Context.Suppliers_.ToList();
+        private readonly List<ProductsCategories_> productCategories = Core.Context.ProductsCategories_.ToList();
         private bool saved = false;
 
         public ProductEditWindow(Products_ product)
@@ -44,14 +44,14 @@ namespace Sidorov_4ISiP_523_UP_2.Pages
                 DataContext = product;
                 ProdNameTB.Text = _product.Name;
                 DescTB.Text = _product.Description;
-                CategoriesCB.SelectedItem = _product.ProductCategories_;
+                CategoriesCB.SelectedItem = _product.ProductsCategories_;
                 ManufacturersCB.SelectedItem = _product.Manufacturers_;
-                SellersCB.SelectedItem = _product.Sellers_;
+                SellersCB.SelectedItem = _product.Suppliers_;
                 PriceTB.Text = _product.Price.ToString();
-                SaleTB.Text = _product.Sale.ToString();
+                DiscountTB.Text = _product.Discount.ToString();
                 MeasureTB.Text = _product.Measurment;
                 AmountTB.Text = _product.StockAmount.ToString();
-                PhotoPathTB.Text = _product.PhotoPath == null ? "" : _product.PhotoPath.ToString();
+                ImageTB.Text = _product.Image == null ? "" : _product.Image.ToString();
                 saved = true;
                 DeleteBtn.Visibility = Visibility.Visible;
             }
@@ -78,7 +78,7 @@ namespace Sidorov_4ISiP_523_UP_2.Pages
             if (string.IsNullOrWhiteSpace(ProdNameTB.Text) ||
                 string.IsNullOrWhiteSpace(DescTB.Text) ||
                 string.IsNullOrWhiteSpace(PriceTB.Text) ||
-                string.IsNullOrWhiteSpace(SaleTB.Text) ||
+                string.IsNullOrWhiteSpace(DiscountTB.Text) ||
                 string.IsNullOrWhiteSpace(MeasureTB.Text) ||
                 string.IsNullOrWhiteSpace(AmountTB.Text) ||
                 ManufacturersCB.SelectedItem == null ||
@@ -89,7 +89,7 @@ namespace Sidorov_4ISiP_523_UP_2.Pages
                 return;
             }
 
-            double price, sale;
+            double price, Discount;
             int amount;
             if (!int.TryParse(AmountTB.Text, out amount))
             {
@@ -103,7 +103,7 @@ namespace Sidorov_4ISiP_523_UP_2.Pages
                 return;
             }
 
-            if (!double.TryParse(SaleTB.Text, out sale))
+            if (!double.TryParse(DiscountTB.Text, out Discount))
             {
                 MessageBox.Show("Введена неправильная скидка!");
                 return;
@@ -115,7 +115,7 @@ namespace Sidorov_4ISiP_523_UP_2.Pages
                 return;
             }
 
-            if (sale < 0 || sale >= 100)
+            if (Discount < 0 || Discount >= 100)
             {
                 MessageBox.Show("Скидка не может быть отрицательной или больше 100%!");
                 return;
@@ -127,12 +127,12 @@ namespace Sidorov_4ISiP_523_UP_2.Pages
             _product.ID = _prodId;
             _product.Measurment = MeasureTB.Text;
             _product.Price = price;
-            _product.SellerID = (SellersCB.SelectedItem as Sellers_).ID;
+            _product.SupplierID = (SellersCB.SelectedItem as Suppliers_).ID;
             _product.ManufacturerID = (ManufacturersCB.SelectedItem as Manufacturers_).ID;
-            _product.ProductCategoryID = (CategoriesCB.SelectedItem as ProductCategories_).ID;
-            _product.Sale = sale;
+            _product.ProductCategoryID = (CategoriesCB.SelectedItem as ProductsCategories_).ID;
+            _product.Discount = Discount;
             _product.StockAmount = amount;
-            _product.PhotoPath = PhotoPathTB.Text == "" ? null : PhotoPathTB.Text;
+            _product.Image = ImageTB.Text == "" ? null : ImageTB.Text;
 
             if (_isNewProduct)
             {
@@ -175,7 +175,7 @@ namespace Sidorov_4ISiP_523_UP_2.Pages
                 string name = dialog.FileName;
                 string folder = Path.Combine(Environment.CurrentDirectory + "\\Images", Path.GetFileName(name));
                 File.Copy(dialog.FileName, folder, true);
-                _product.PhotoPath = Path.GetFileName(name);
+                _product.Image = Path.GetFileName(name);
                 Core.Context.SaveChanges();
                 DataContext = _product;
             }
@@ -189,7 +189,7 @@ namespace Sidorov_4ISiP_523_UP_2.Pages
                 return;
             }
 
-            if(_product.OrdersProducts_.ToList().Count > 0)
+            if(_product.OrderProducts_.ToList().Count > 0)
             {
                 MessageBox.Show("Товар присутствует в заказах!", "Ошибка удаления");
                 return;

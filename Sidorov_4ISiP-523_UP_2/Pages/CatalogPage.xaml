@@ -23,7 +23,7 @@
             <ComboBox x:Name="SortCb" Width="180" SelectionChanged="SortCb_SelectionChanged"/>
 
             <Label Content="Скидка: " VerticalAlignment="Center" Margin="5 0 0 0" />
-            <ComboBox x:Name="SaleFilterCB" Width="180" SelectionChanged="SaleFilterCB_SelectionChanged"/>
+            <ComboBox x:Name="DiscountFilterCB" Width="180" SelectionChanged="DiscountFilterCB_SelectionChanged"/>
 
             <Button x:Name="CreateProductBtn" Content="Добавить товар" Margin="10 0" Click="CreateProductBtn_Click"/>
 
@@ -35,7 +35,7 @@
                 <Style TargetType="ListBoxItem">
                     <Style.Triggers>
                         <DataTrigger Binding="{Binding HasBigDiscount}" Value="True">
-                            <Setter Property="Background" Value="#483D8B"/>
+                            <Setter Property="Background" Value="{DynamicResource ExtraBackgroundBrush}"/>
                         </DataTrigger>
 
                         <DataTrigger Binding="{Binding InStock}" Value="False">
@@ -58,7 +58,7 @@
                             <TextBlock Text="{Binding Title}" FontWeight="Bold"/>
                             <TextBlock Text="{Binding Description, StringFormat=Описание товара: {0}}" TextWrapping="Wrap"/>
                             <TextBlock Text="{Binding Manufacturers_.Name, StringFormat=Производитель: {0}}"/>
-                            <TextBlock Text="{Binding Sellers_.Name, StringFormat=Поставщик: {0}}"/>
+                            <TextBlock Text="{Binding Suppliers_.Name, StringFormat=Поставщик: {0}}"/>
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="{Binding Price, StringFormat=Цена: {0}}">
                                     <TextBlock.Style>
@@ -93,7 +93,7 @@
                         <Border MaxWidth="110" Grid.Column="2">
                             <StackPanel VerticalAlignment="Center">
                                 <TextBlock Text="Действующая скидка" TextWrapping="Wrap" TextAlignment="Center"/>
-                                <TextBlock Text="{Binding Sale}" TextWrapping="Wrap" TextAlignment="Center"/>
+                                <TextBlock Text="{Binding Discount}" TextWrapping="Wrap" TextAlignment="Center"/>
                             </StackPanel>
                         </Border>
                     </Grid>

@@ -8,6 +8,6 @@ namespace Sidorov_4ISiP_523_UP_2
 {
     public class Core
     {
-        public static BikerEntities1 Context = new BikerEntities1();
+        public static Pr3_DemoTrainingEntities Context = new Pr3_DemoTrainingEntities();
     }
 }

@@ -6,11 +6,11 @@ using System.Threading.Tasks;
 
 namespace Sidorov_4ISiP_523_UP_2
 {
-    public partial class PVZs_
+    public partial class PickupPoints_
     {
         public string FullAddress { get
             {
-                return $"{Adress}, {PostID}";
+                return $"{Address}, {MailIndex}";
             } 
         }
     }
