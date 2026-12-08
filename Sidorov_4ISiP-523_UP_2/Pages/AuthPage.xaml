@@ -16,6 +16,8 @@
         </Grid.ColumnDefinitions>
 
         <StackPanel Grid.Column="1" VerticalAlignment="Center">
+            <Label Content="Авторизация" HorizontalContentAlignment="Center" FontSize="24"/>
+
             <TextBlock Text="Логин" Margin="10 5"/>
             <TextBox x:Name="LoginTB" Margin="10 5"/>
 
