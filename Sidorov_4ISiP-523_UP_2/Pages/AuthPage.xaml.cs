@@ -28,9 +28,8 @@ namespace Sidorov_4ISiP_523_UP_2.Pages
 
         private void LoginBtn_Click(object sender, RoutedEventArgs e)
         {
-            if(string.IsNullOrWhiteSpace(LoginTB.Text) || string.IsNullOrWhiteSpace(PasswordTB.Password))
+            if (!IsFieldsFilled())
             {
-                MessageBox.Show("Поля не должны быть пустыми");
                 return;
             }
 
@@ -44,6 +43,23 @@ namespace Sidorov_4ISiP_523_UP_2.Pages
             MainWindow.user = loginTry;
             NavigationService.Navigate(new FunctionFrame());
 
+        }
+
+        /// <summary>
+        /// Проверяет заполненность полей
+        /// </summary>
+        /// <returns>Поля заполнены/не заполнены</returns>
+        private bool IsFieldsFilled()
+        {
+            if (string.IsNullOrWhiteSpace(LoginTB.Text) || string.IsNullOrWhiteSpace(PasswordTB.Password))
+            {
+                MessageBox.Show("Поля не должны быть пустыми");
+                return false;
+            }
+            else
+            {
+                return true;
+            }
         }
 
         private void ContinueBtn_Click(object sender, RoutedEventArgs e)

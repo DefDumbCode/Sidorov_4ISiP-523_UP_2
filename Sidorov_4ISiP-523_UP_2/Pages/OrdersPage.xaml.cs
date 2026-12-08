@@ -25,6 +25,14 @@ namespace Sidorov_4ISiP_523_UP_2.Pages
         {
             InitializeComponent();
             OrdersLB.ItemsSource = orders;
+            if (MainWindow.user.ID != 1)
+            {
+                AddOrderBtn.Visibility = Visibility.Collapsed;
+            }
+            else if (MainWindow.user.RoleID == 1)
+            {
+                AddOrderBtn.Visibility = Visibility.Visible;
+            }
         }
 
         private void OrdersLB_MouseDoubleClick(object sender, MouseButtonEventArgs e)
@@ -40,12 +48,19 @@ namespace Sidorov_4ISiP_523_UP_2.Pages
             OpenOrderEditWindow();
         }
 
+        /// <summary>
+        /// Получение актуальных данных из БД
+        /// </summary>
         public void UpdateItems()
         {
             orders = Core.Context.Orders_.ToList();
             OrdersLB.ItemsSource = orders;
         }
 
+        /// <summary>
+        /// Открывает окно редактирования заказа
+        /// </summary>
+        /// <param name="order">Заказ для редактирования (null для создания нового)</param>
         public void OpenOrderEditWindow(Orders_ order = null)
         {
             var window = new OrderEditWindow(order);

@@ -21,6 +21,10 @@ namespace Sidorov_4ISiP_523_UP_2.Pages
         private readonly List<ProductCategories_> productCategories = Core.Context.ProductCategories_.ToList();
         private bool saved = false;
 
+        /// <summary>
+        /// Конструктор страницы редактирования товара. Заполняет поля данными
+        /// </summary>
+        /// <param name="product">Товар для редактирования</param>
         public ProductEditWindow(Products_ product)
         {
             InitializeComponent();
@@ -67,11 +71,19 @@ namespace Sidorov_4ISiP_523_UP_2.Pages
             DataChanged();
         }
 
+        /// <summary>
+        /// Событие изменения данных
+        /// </summary>
         private void DataChanged()
         {
             saved = false;
         }
 
+        /// <summary>
+        /// Проверка и сохранение изменений
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void SaveBtn_Click(object sender, RoutedEventArgs e)
         {
 
@@ -162,6 +174,11 @@ namespace Sidorov_4ISiP_523_UP_2.Pages
             }
         }
 
+        /// <summary>
+        /// Смена изображения товара
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void ChangePhoto_Click(object sender, RoutedEventArgs e)
         {
             var dialog = new Microsoft.Win32.OpenFileDialog()
@@ -181,6 +198,11 @@ namespace Sidorov_4ISiP_523_UP_2.Pages
             }
         }
 
+        /// <summary>
+        /// Удаление товара
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void DeleteBtn_Click(object sender, RoutedEventArgs e)
         {
             var response = MessageBox.Show("Вы точно хотите удалить товар?", "Удаление товара", MessageBoxButton.OKCancel);

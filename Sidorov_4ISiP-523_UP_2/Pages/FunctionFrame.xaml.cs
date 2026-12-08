@@ -21,12 +21,18 @@ namespace Sidorov_4ISiP_523_UP_2.Pages
     public partial class FunctionFrame : Page
     {
         public string Username;
+        public string Title;
         public FunctionFrame()
         {
             InitializeComponent();
             MainFunctionFrame.NavigationService.Navigate(new CatalogPage());
         }
 
+        /// <summary>
+        /// При загрузке задает доступный пользователю функционал
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void Page_Loaded(object sender, RoutedEventArgs e)
         {
             if(MainWindow.user != null)
@@ -54,11 +60,15 @@ namespace Sidorov_4ISiP_523_UP_2.Pages
         private void ProductsBtn_Click(object sender, RoutedEventArgs e)
         {
             MainFunctionFrame.Navigate(new CatalogPage());
+            Title = "Каталог";
+            TitleLbl.Content = Title;
         }
 
         private void OrdersBtn_Click(object sender, RoutedEventArgs e)
         {
             MainFunctionFrame.Navigate(new OrdersPage());
+            Title = "Заказы";
+            TitleLbl.Content = Title;
         }
     }
 }

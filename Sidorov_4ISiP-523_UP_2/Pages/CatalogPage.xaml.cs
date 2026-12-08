@@ -61,6 +61,9 @@ namespace Sidorov_4ISiP_523_UP_2.Pages
             Search();
         }
 
+        /// <summary>
+        /// Применяет настройки поиска/фильтрации/сортировки к списку товаров
+        /// </summary>
         public void Search()
         {
             var filteredProducts = products;
@@ -115,6 +118,9 @@ namespace Sidorov_4ISiP_523_UP_2.Pages
             ProductsLB.ItemsSource = filteredProducts;
         }
 
+        /// <summary>
+        /// Получение актуальных данных из БД
+        /// </summary>
         public void UpdateItems()
         {
             products = Core.Context.Products_.ToList();
@@ -134,6 +140,10 @@ namespace Sidorov_4ISiP_523_UP_2.Pages
             CreateProductWindow();
         }
 
+        /// <summary>
+        /// Открывает окно редактирования товара
+        /// </summary>
+        /// <param name="product">Товар для редактирования (null для создания нового)</param>
         public void CreateProductWindow(Products_ product = null)
         {
             if (productEditing)

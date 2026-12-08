@@ -15,7 +15,8 @@
             <RowDefinition Height="6*"/>
         </Grid.RowDefinitions>
 
-        <StackPanel Orientation="Horizontal" Margin="10 0">
+        <StackPanel Orientation="Horizontal" Margin="10 0" VerticalAlignment="Center">
+            <Label x:Name="TitleLbl" Content="Каталог" FontSize="24"/>
             <Button x:Name="LoginBtn" Content="Войти" Height="35" Width="100" Margin="10 0" Click="LoginBtn_Click"/>
             <Button x:Name="ProductsBtn" Content="Продукты" Height="35" Width="100" Margin="10 0" Click="ProductsBtn_Click"/>
             <Button x:Name="OrdersBtn" Content="Заказы" Height="35" Width="100" Margin="10 0" Click="OrdersBtn_Click"/>
