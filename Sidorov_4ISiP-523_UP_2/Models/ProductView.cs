@@ -13,9 +13,9 @@ namespace Sidorov_4ISiP_523_UP_2
             {
                 if (string.IsNullOrWhiteSpace(PhotoPath))
                 {
-                    return $"{Environment.CurrentDirectory}/Images/picture.png";
+                    return $"{Environment.CurrentDirectory}/Images/Bikes/picture.png";
                 }
-                return $"{Environment.CurrentDirectory}/Images/{PhotoPath}";
+                return $"{Environment.CurrentDirectory}/Images/Bikes/{PhotoPath}";
             } 
         }
 
