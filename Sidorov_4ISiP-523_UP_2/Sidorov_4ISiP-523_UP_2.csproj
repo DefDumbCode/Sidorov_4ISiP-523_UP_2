@@ -198,6 +198,11 @@
     <None Include="BikerModel.edmx.diagram">
       <DependentUpon>BikerModel.edmx</DependentUpon>
     </None>
+    <None Include="docs\user.bak" />
+    <None Include="docs\ДиаграммаПрецедентов Сидоров.pdf" />
+    <None Include="docs\РКБД Сидоров.pdf" />
+    <None Include="docs\ТестовыеСценарии Сидоров.docx" />
+    <None Include="docs\ТестовыеСценарии Сидоров.pdf" />
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
@@ -237,9 +242,8 @@
       <DependentUpon>BikerModel.edmx</DependentUpon>
       <LastGenOutput>BikerModel.cs</LastGenOutput>
     </Content>
+    <Content Include="db\schema.sql" />
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="docs\" />
-  </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
