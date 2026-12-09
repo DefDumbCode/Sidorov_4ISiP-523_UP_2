@@ -87,10 +87,10 @@ namespace Sidorov_4ISiP_523_UP_2.Pages
                 string search = SearchTB.Text.ToLower();
                 filteredProducts = filteredProducts.Where(p => p.Article.ToLower().Contains(search) ||
                     p.Name.ToLower().Contains(search) ||
-                    p.Measurment.ToLower().Contains(search) ||
-                    p.Sellers_.Name.ToLower().Contains(search) ||
+                    p.Measurement.ToLower().Contains(search) ||
+                    p.Suppliers_.Name.ToLower().Contains(search) ||
                     p.Manufacturers_.Name.ToLower().Contains(search) ||
-                    p.ProductCategories_.Category.ToLower().Contains(search) ||
+                    p.ProductCategories_.Name.ToLower().Contains(search) ||
                     p.Description.ToLower().Contains(search) ||
                     p.PicturePath.ToLower().Contains(search)
                     ).ToList();

@@ -17,26 +17,26 @@ namespace Sidorov_4ISiP_523_UP_2
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public Products_()
         {
-            this.OrdersProducts_ = new HashSet<OrdersProducts_>();
+            this.OrderProducts_ = new HashSet<OrderProducts_>();
         }
     
+        public int ID { get; set; }
         public string Article { get; set; }
         public string Name { get; set; }
-        public string Measurment { get; set; }
+        public string Measurement { get; set; }
         public double Price { get; set; }
-        public int SellerID { get; set; }
+        public int SupplierID { get; set; }
         public int ManufacturerID { get; set; }
         public int ProductCategoryID { get; set; }
         public double Sale { get; set; }
         public int StockAmount { get; set; }
         public string Description { get; set; }
-        public string PhotoPath { get; set; }
-        public int ID { get; set; }
+        public string Image { get; set; }
     
         public virtual Manufacturers_ Manufacturers_ { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<OrdersProducts_> OrdersProducts_ { get; set; }
+        public virtual ICollection<OrderProducts_> OrderProducts_ { get; set; }
         public virtual ProductCategories_ ProductCategories_ { get; set; }
-        public virtual Sellers_ Sellers_ { get; set; }
+        public virtual Suppliers_ Suppliers_ { get; set; }
     }
 }

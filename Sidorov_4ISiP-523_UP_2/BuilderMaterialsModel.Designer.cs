@@ -1,4 +1,4 @@
-﻿// Создание кода T4 для модели "C:\Users\dimas\source\repos\Sidorov_4ISiP-523_UP_2\Sidorov_4ISiP-523_UP_2\BikerModel.edmx" включено. 
+﻿// Создание кода T4 для модели "C:\Users\dimas\source\repos\Sidorov_4ISiP-523_UP_2\Sidorov_4ISiP-523_UP_2\BuilderMaterialsModel.edmx" включено. 
 // Чтобы включить формирование кода прежних версий, измените значение свойства "Стратегия создания кода" конструктора
 // на "Legacy ObjectContext". Это свойство доступно в окне "Свойства", если модель
 // открыта в конструкторе.

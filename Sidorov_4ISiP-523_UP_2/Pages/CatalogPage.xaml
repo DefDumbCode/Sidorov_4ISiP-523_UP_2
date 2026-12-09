@@ -35,7 +35,7 @@
                 <Style TargetType="ListBoxItem">
                     <Style.Triggers>
                         <DataTrigger Binding="{Binding HasBigDiscount}" Value="True">
-                            <Setter Property="Background" Value="#483D8B"/>
+                            <Setter Property="Background" Value="{DynamicResource SaleBrush}"/>
                         </DataTrigger>
 
                         <DataTrigger Binding="{Binding InStock}" Value="False">
@@ -58,7 +58,7 @@
                             <TextBlock Text="{Binding Title}" FontWeight="Bold"/>
                             <TextBlock Text="{Binding Description, StringFormat=Описание товара: {0}}" TextWrapping="Wrap"/>
                             <TextBlock Text="{Binding Manufacturers_.Name, StringFormat=Производитель: {0}}"/>
-                            <TextBlock Text="{Binding Sellers_.Name, StringFormat=Поставщик: {0}}"/>
+                            <TextBlock Text="{Binding Suppliers_.Name, StringFormat=Поставщик: {0}}"/>
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="{Binding Price, StringFormat=Цена: {0}}">
                                     <TextBlock.Style>
@@ -86,7 +86,7 @@
                                     </TextBlock.Style>
                                 </TextBlock>
                             </StackPanel>
-                            <TextBlock Text="{Binding Measurment, StringFormat=Единица измерения: {0}}"/>
+                            <TextBlock Text="{Binding Measurement, StringFormat=Единица измерения: {0}}"/>
                             <TextBlock Text="{Binding StockAmount, StringFormat=Количество на складе: {0}}"/>
                         </StackPanel>
 

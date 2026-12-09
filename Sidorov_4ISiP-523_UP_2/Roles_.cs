@@ -12,18 +12,18 @@ namespace Sidorov_4ISiP_523_UP_2
     using System;
     using System.Collections.Generic;
     
-    public partial class Sellers_
+    public partial class Roles_
     {
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
-        public Sellers_()
+        public Roles_()
         {
-            this.Products_ = new HashSet<Products_>();
+            this.Users_ = new HashSet<Users_>();
         }
     
         public int ID { get; set; }
         public string Name { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<Products_> Products_ { get; set; }
+        public virtual ICollection<Users_> Users_ { get; set; }
     }
 }

@@ -63,35 +63,35 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
-    <Compile Include="BikerModel.Context.cs">
+    <Compile Include="BuilderMaterialsModel.Context.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
-      <DependentUpon>BikerModel.Context.tt</DependentUpon>
+      <DependentUpon>BuilderMaterialsModel.Context.tt</DependentUpon>
     </Compile>
-    <Compile Include="BikerModel.cs">
+    <Compile Include="BuilderMaterialsModel.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
-      <DependentUpon>BikerModel.tt</DependentUpon>
+      <DependentUpon>BuilderMaterialsModel.tt</DependentUpon>
     </Compile>
-    <Compile Include="BikerModel.Designer.cs">
+    <Compile Include="BuilderMaterialsModel.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
-      <DependentUpon>BikerModel.edmx</DependentUpon>
+      <DependentUpon>BuilderMaterialsModel.edmx</DependentUpon>
     </Compile>
     <Compile Include="Core.cs" />
     <Compile Include="Manufacturers_.cs">
-      <DependentUpon>BikerModel.tt</DependentUpon>
+      <DependentUpon>BuilderMaterialsModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\PvzView.cs" />
     <Compile Include="Models\ProductView.cs" />
-    <Compile Include="OrdersProducts_.cs">
-      <DependentUpon>BikerModel.tt</DependentUpon>
+    <Compile Include="OrderProducts_.cs">
+      <DependentUpon>BuilderMaterialsModel.tt</DependentUpon>
     </Compile>
     <Compile Include="OrderStatuses_.cs">
-      <DependentUpon>BikerModel.tt</DependentUpon>
+      <DependentUpon>BuilderMaterialsModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Orders_.cs">
-      <DependentUpon>BikerModel.tt</DependentUpon>
+      <DependentUpon>BuilderMaterialsModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Pages\CatalogPage.xaml.cs">
       <DependentUpon>CatalogPage.xaml</DependentUpon>
@@ -108,26 +108,26 @@
     <Compile Include="Pages\ProductEditWindow.xaml.cs">
       <DependentUpon>ProductEditWindow.xaml</DependentUpon>
     </Compile>
+    <Compile Include="PickupPoints_.cs">
+      <DependentUpon>BuilderMaterialsModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="ProductCategories_.cs">
-      <DependentUpon>BikerModel.tt</DependentUpon>
+      <DependentUpon>BuilderMaterialsModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Products_.cs">
-      <DependentUpon>BikerModel.tt</DependentUpon>
+      <DependentUpon>BuilderMaterialsModel.tt</DependentUpon>
     </Compile>
-    <Compile Include="PVZs_.cs">
-      <DependentUpon>BikerModel.tt</DependentUpon>
+    <Compile Include="Roles_.cs">
+      <DependentUpon>BuilderMaterialsModel.tt</DependentUpon>
     </Compile>
-    <Compile Include="Sellers_.cs">
-      <DependentUpon>BikerModel.tt</DependentUpon>
+    <Compile Include="Suppliers_.cs">
+      <DependentUpon>BuilderMaterialsModel.tt</DependentUpon>
     </Compile>
     <Compile Include="sysdiagrams.cs">
-      <DependentUpon>BikerModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="UserRoles_.cs">
-      <DependentUpon>BikerModel.tt</DependentUpon>
+      <DependentUpon>BuilderMaterialsModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Users_.cs">
-      <DependentUpon>BikerModel.tt</DependentUpon>
+      <DependentUpon>BuilderMaterialsModel.tt</DependentUpon>
     </Compile>
     <Page Include="Dictionary.xaml">
       <SubType>Designer</SubType>
@@ -191,12 +191,12 @@
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
-    <EntityDeploy Include="BikerModel.edmx">
+    <EntityDeploy Include="BuilderMaterialsModel.edmx">
       <Generator>EntityModelCodeGenerator</Generator>
-      <LastGenOutput>BikerModel.Designer.cs</LastGenOutput>
+      <LastGenOutput>BuilderMaterialsModel.Designer.cs</LastGenOutput>
     </EntityDeploy>
-    <None Include="BikerModel.edmx.diagram">
-      <DependentUpon>BikerModel.edmx</DependentUpon>
+    <None Include="BuilderMaterialsModel.edmx.diagram">
+      <DependentUpon>BuilderMaterialsModel.edmx</DependentUpon>
     </None>
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
@@ -208,35 +208,32 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
-    <Resource Include="Images\picture.png" />
-    <Resource Include="Images\1.JPG" />
-    <Resource Include="Images\10.JPG" />
-    <Resource Include="Images\2.JPG" />
-    <Resource Include="Images\3.JPG" />
-    <Resource Include="Images\4.JPG" />
-    <Resource Include="Images\5.JPG" />
-    <Resource Include="Images\6.JPG" />
-    <Resource Include="Images\7.JPG" />
-    <Resource Include="Images\8.JPG" />
-    <Resource Include="Images\9.JPG" />
-    <Resource Include="Images\icon.ico" />
-    <Resource Include="Images\icon.jpg" />
-    <Resource Include="Images\icon.png" />
-  </ItemGroup>
-  <ItemGroup>
     <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="BikerModel.Context.tt">
+    <Content Include="BuilderMaterialsModel.Context.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
-      <DependentUpon>BikerModel.edmx</DependentUpon>
-      <LastGenOutput>BikerModel.Context.cs</LastGenOutput>
+      <DependentUpon>BuilderMaterialsModel.edmx</DependentUpon>
+      <LastGenOutput>BuilderMaterialsModel.Context.cs</LastGenOutput>
     </Content>
-    <Content Include="BikerModel.tt">
+    <Content Include="BuilderMaterialsModel.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
-      <DependentUpon>BikerModel.edmx</DependentUpon>
-      <LastGenOutput>BikerModel.cs</LastGenOutput>
+      <DependentUpon>BuilderMaterialsModel.edmx</DependentUpon>
+      <LastGenOutput>BuilderMaterialsModel.cs</LastGenOutput>
     </Content>
+    <Resource Include="Images\JVL42J.jpg" />
+    <Resource Include="Images\MIO8YV.jpg" />
+    <Resource Include="Images\picture.png" />
+    <Resource Include="Images\PMEZMH.jpg" />
+    <Resource Include="Images\S72AM3.jpg" />
+    <Resource Include="Images\2G3280.jpg" />
+    <Resource Include="Images\3L7RCZ.jpg" />
+    <Resource Include="Images\3XBOTN.jpeg" />
+    <Resource Include="Images\BPV4MM.jpg" />
+    <Resource Include="Images\F895RB.jpg" />
+    <Resource Include="Images\icon.ico" />
+    <Resource Include="Images\icon.jpg" />
+    <Resource Include="Images\icon.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

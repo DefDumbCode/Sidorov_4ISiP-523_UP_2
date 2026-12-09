@@ -21,7 +21,7 @@ namespace Sidorov_4ISiP_523_UP_2
         }
     
         public int ID { get; set; }
-        public string Category { get; set; }
+        public string Name { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Products_> Products_ { get; set; }

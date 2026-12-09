@@ -13,10 +13,10 @@ namespace Sidorov_4ISiP_523_UP_2
     using System.Data.Entity;
     using System.Data.Entity.Infrastructure;
     
-    public partial class BikerEntities1 : DbContext
+    public partial class Pr4_DemoTrainingEntities : DbContext
     {
-        public BikerEntities1()
-            : base("name=BikerEntities1")
+        public Pr4_DemoTrainingEntities()
+            : base("name=Pr4_DemoTrainingEntities")
         {
         }
     
@@ -26,15 +26,15 @@ namespace Sidorov_4ISiP_523_UP_2
         }
     
         public virtual DbSet<Manufacturers_> Manufacturers_ { get; set; }
-        public virtual DbSet<OrdersProducts_> OrdersProducts_ { get; set; }
+        public virtual DbSet<OrderProducts_> OrderProducts_ { get; set; }
+        public virtual DbSet<Orders_> Orders_ { get; set; }
         public virtual DbSet<OrderStatuses_> OrderStatuses_ { get; set; }
+        public virtual DbSet<PickupPoints_> PickupPoints_ { get; set; }
         public virtual DbSet<ProductCategories_> ProductCategories_ { get; set; }
         public virtual DbSet<Products_> Products_ { get; set; }
-        public virtual DbSet<PVZs_> PVZs_ { get; set; }
-        public virtual DbSet<Sellers_> Sellers_ { get; set; }
+        public virtual DbSet<Roles_> Roles_ { get; set; }
+        public virtual DbSet<Suppliers_> Suppliers_ { get; set; }
         public virtual DbSet<sysdiagrams> sysdiagrams { get; set; }
-        public virtual DbSet<UserRoles_> UserRoles_ { get; set; }
         public virtual DbSet<Users_> Users_ { get; set; }
-        public virtual DbSet<Orders_> Orders_ { get; set; }
     }
 }

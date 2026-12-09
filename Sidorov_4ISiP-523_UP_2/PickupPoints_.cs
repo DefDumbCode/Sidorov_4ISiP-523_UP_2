@@ -12,18 +12,19 @@ namespace Sidorov_4ISiP_523_UP_2
     using System;
     using System.Collections.Generic;
     
-    public partial class UserRoles_
+    public partial class PickupPoints_
     {
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
-        public UserRoles_()
+        public PickupPoints_()
         {
-            this.Users_ = new HashSet<Users_>();
+            this.Orders_ = new HashSet<Orders_>();
         }
     
         public int ID { get; set; }
-        public string Role { get; set; }
+        public int MailIndex { get; set; }
+        public string Address { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<Users_> Users_ { get; set; }
+        public virtual ICollection<Orders_> Orders_ { get; set; }
     }
 }
