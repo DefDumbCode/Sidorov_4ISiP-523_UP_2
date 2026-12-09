@@ -13,9 +13,9 @@ namespace Sidorov_4ISiP_523_UP_2
             {
                 if (string.IsNullOrWhiteSpace(Image))
                 {
-                    return $"{Environment.CurrentDirectory}/Images/picture.png";
+                    return $"{Environment.CurrentDirectory}/Images/BuilderMaterials/picture.png";
                 }
-                return $"{Environment.CurrentDirectory}/Images/{Image}";
+                return $"{Environment.CurrentDirectory}/Images/BuilderMaterials/{Image}";
             } 
         }
 

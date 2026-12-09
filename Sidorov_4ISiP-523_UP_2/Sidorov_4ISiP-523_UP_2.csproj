@@ -198,6 +198,11 @@
     <None Include="BuilderMaterialsModel.edmx.diagram">
       <DependentUpon>BuilderMaterialsModel.edmx</DependentUpon>
     </None>
+    <None Include="dosc\user.bak" />
+    <None Include="dosc\ДиаграммаПрецедентов Сидоров.pdf" />
+    <None Include="dosc\РКБД Сидоров.pdf" />
+    <None Include="dosc\ТестовыеСценарии Сидоров.docx" />
+    <None Include="dosc\ТестовыеСценарии Сидоров.pdf" />
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
@@ -221,6 +226,7 @@
       <DependentUpon>BuilderMaterialsModel.edmx</DependentUpon>
       <LastGenOutput>BuilderMaterialsModel.cs</LastGenOutput>
     </Content>
+    <Content Include="db\schema.sql" />
     <Resource Include="Images\JVL42J.jpg" />
     <Resource Include="Images\MIO8YV.jpg" />
     <Resource Include="Images\picture.png" />

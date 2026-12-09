@@ -25,6 +25,14 @@ namespace Sidorov_4ISiP_523_UP_2.Pages
         {
             InitializeComponent();
             OrdersLB.ItemsSource = orders;
+            if (MainWindow.user.RoleID == 1)
+            {
+                AddOrderBtn.Visibility = Visibility.Visible;
+            }
+            else
+            {
+                AddOrderBtn.Visibility = Visibility.Collapsed;
+            }
         }
 
         private void OrdersLB_MouseDoubleClick(object sender, MouseButtonEventArgs e)

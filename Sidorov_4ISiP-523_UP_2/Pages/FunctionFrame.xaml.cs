@@ -54,11 +54,15 @@ namespace Sidorov_4ISiP_523_UP_2.Pages
         private void ProductsBtn_Click(object sender, RoutedEventArgs e)
         {
             MainFunctionFrame.Navigate(new CatalogPage());
+            Title = "Каталог";
+            TitleLbl.Content = Title;
         }
 
         private void OrdersBtn_Click(object sender, RoutedEventArgs e)
         {
             MainFunctionFrame.Navigate(new OrdersPage());
+            Title = "Заказы";
+            TitleLbl.Content = Title;
         }
     }
 }
