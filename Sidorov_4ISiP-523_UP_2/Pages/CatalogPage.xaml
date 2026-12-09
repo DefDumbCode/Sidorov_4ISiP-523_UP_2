@@ -35,7 +35,7 @@
                 <Style TargetType="ListBoxItem">
                     <Style.Triggers>
                         <DataTrigger Binding="{Binding HasBigDiscount}" Value="True">
-                            <Setter Property="Background" Value="{DynamicResource ExtraBackgroundBrush}"/>
+                            <Setter Property="Background" Value="{DynamicResource SaleBrush}"/>
                         </DataTrigger>
 
                         <DataTrigger Binding="{Binding InStock}" Value="False">

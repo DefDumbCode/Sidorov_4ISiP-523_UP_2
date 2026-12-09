@@ -3,6 +3,7 @@
     <SolidColorBrush x:Key="BackgroundBrush" Color="#FFFFFF"/>
     <SolidColorBrush x:Key="ExtraBackgroundBrush" Color="#F5DEB3"/>
     <SolidColorBrush x:Key="AccentBrush" Color="#DEB887"/>
+    <SolidColorBrush x:Key="SaleBrush" Color="#FFDEAD"/>
 
     <Style TargetType="TextBlock">
         <Setter Property="FontFamily" Value="Arial"/>

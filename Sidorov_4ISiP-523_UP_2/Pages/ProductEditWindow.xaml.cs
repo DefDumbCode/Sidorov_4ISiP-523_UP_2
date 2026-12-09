@@ -5,6 +5,7 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Navigation;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace Sidorov_4ISiP_523_UP_2.Pages
 {
@@ -173,9 +174,10 @@ namespace Sidorov_4ISiP_523_UP_2.Pages
             if (dialog.ShowDialog() == true)
             {
                 string name = dialog.FileName;
-                string folder = Path.Combine(Environment.CurrentDirectory + "\\Images", Path.GetFileName(name));
+                string folder = Path.Combine(Environment.CurrentDirectory + "\\Images\\Toys", Path.GetFileName(name));
                 File.Copy(dialog.FileName, folder, true);
                 _product.Image = Path.GetFileName(name);
+                ImageTB.Text = _product.Image;
                 Core.Context.SaveChanges();
                 DataContext = _product;
             }

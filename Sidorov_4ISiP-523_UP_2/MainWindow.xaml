@@ -5,7 +5,8 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Sidorov_4ISiP_523_UP_2"
         mc:Ignorable="d"
-        Title="MainWindow" Height="720" Width="1240">
+        Title="Продажа игрушек" Height="720" Width="1240"
+        Icon="/Images/icon.ico">
     <Grid>
         <Frame x:Name="MainFrame" NavigationUIVisibility="Hidden"/>
     </Grid>

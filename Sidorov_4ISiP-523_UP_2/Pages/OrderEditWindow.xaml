@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Sidorov_4ISiP_523_UP_2.Pages"
         mc:Ignorable="d"
-        Title="OrderEditWindow" Height="450" Width="400"
+        Title="Редактирование заказа" Height="450" Width="400"
         Closing="Window_Closing">
     <Grid>
         <StackPanel Margin="20">

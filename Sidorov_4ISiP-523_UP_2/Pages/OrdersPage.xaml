@@ -29,7 +29,7 @@
 
                         <StackPanel MinWidth="550" Margin="10">
                             <TextBlock Text="{Binding Article}" FontWeight="Bold"/>
-                            <TextBlock Text="{Binding OrderStatuses_.Status, StringFormat=Статус: {0}}" TextWrapping="Wrap"/>
+                            <TextBlock Text="{Binding OrderStatuses_.Name, StringFormat=Статус: {0}}" TextWrapping="Wrap"/>
                             <TextBlock Text="{Binding PickupPoints_.FullAddress, StringFormat=ПВЗ: {0}}"/>
                             <TextBlock Text="{Binding OrderDate, StringFormat=Дата заказа: {0}}"/>
                         </StackPanel>
