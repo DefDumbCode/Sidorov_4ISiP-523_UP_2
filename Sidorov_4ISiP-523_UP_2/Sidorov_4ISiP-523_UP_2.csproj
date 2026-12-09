@@ -191,6 +191,11 @@
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
+    <None Include="docs\user.bak" />
+    <None Include="docs\ДиаграммаПрецедентов Сидоров.pdf" />
+    <None Include="docs\РКБД Сидоров.pdf" />
+    <None Include="docs\ТестовыеСценарии Сидоров.docx" />
+    <None Include="docs\ТестовыеСценарии Сидоров.pdf" />
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
@@ -227,6 +232,7 @@
     <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="db\schema.sql" />
     <Content Include="ToysModel.Context.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
       <DependentUpon>ToysModel.edmx</DependentUpon>
