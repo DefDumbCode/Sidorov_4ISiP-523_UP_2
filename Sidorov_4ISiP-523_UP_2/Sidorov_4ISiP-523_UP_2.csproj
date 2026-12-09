@@ -199,6 +199,7 @@
       <DependentUpon>BuilderMaterialsModel.edmx</DependentUpon>
     </None>
     <None Include="dosc\user.bak" />
+    <None Include="dosc\ДиаграммаАлгоритмаРазработки Сидоров.pdf" />
     <None Include="dosc\ДиаграммаПрецедентов Сидоров.pdf" />
     <None Include="dosc\РКБД Сидоров.pdf" />
     <None Include="dosc\ТестовыеСценарии Сидоров.docx" />
