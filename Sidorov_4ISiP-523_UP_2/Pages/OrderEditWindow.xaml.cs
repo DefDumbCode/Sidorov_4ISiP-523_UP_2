@@ -54,6 +54,7 @@ namespace Sidorov_4ISiP_523_UP_2.Pages
                 OrderStatusesCB.SelectedItem = _order.OrderStatuses_;
                 OrderDatePicker.SelectedDate = _order.OrderDate;
                 DeliverDatePicker.SelectedDate = _order.DeliverDate;
+                ArticleTB.Text = _order.Article;
                 saved = true;
             }
         }
@@ -96,7 +97,8 @@ namespace Sidorov_4ISiP_523_UP_2.Pages
         /// <param name="e"></param>
         private void SaveBtn_Click(object sender, RoutedEventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(CodeTB.Text) ||
+            if (string.IsNullOrWhiteSpace(CodeTB.Text) || 
+                string.IsNullOrWhiteSpace(ArticleTB.Text) ||
                 OrderDatePicker.SelectedDate == null ||
                 DeliverDatePicker.SelectedDate == null ||
                 PVZsCB.SelectedItem == null ||
@@ -119,6 +121,7 @@ namespace Sidorov_4ISiP_523_UP_2.Pages
             _order.PickupPointID = (PVZsCB.SelectedItem as PickupPoints_).ID;
             _order.Code = code;
             _order.OrderStatusID = (OrderStatusesCB.SelectedItem as OrderStatuses_).ID;
+            _order.Article = ArticleTB.Text;
 
             if (_isNewOrder)
             {
