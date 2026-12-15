@@ -42,6 +42,11 @@ namespace Sidorov_4ISiP_523_UP_2.Pages
                 {
                     OrdersBtn.Visibility = Visibility.Visible;
                 }
+                else
+                {
+                    OrdersBtn.Visibility = Visibility.Visible;
+
+                }
             }
             else
             {
