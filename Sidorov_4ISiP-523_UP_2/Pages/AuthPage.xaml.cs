@@ -24,18 +24,18 @@ namespace Sidorov_4ISiP_523_UP_2.Pages
         public AuthPage()
         {
             InitializeComponent();
+            Application.Current.MainWindow.Title = "Авторизация";
         }
 
         private void LoginBtn_Click(object sender, RoutedEventArgs e)
         {
-            if(string.IsNullOrWhiteSpace(LoginTB.Text) || string.IsNullOrWhiteSpace(PasswordTB.Password))
+            if (!IsFieldsFilled())
             {
-                MessageBox.Show("Поля не должны быть пустыми");
                 return;
             }
 
             Users_ loginTry = users.FirstOrDefault(u => u.Login == LoginTB.Text && u.Password == PasswordTB.Password);
-            if(loginTry == null)
+            if (loginTry == null)
             {
                 MessageBox.Show("Неправильный логин или пароль");
                 return;
@@ -44,6 +44,23 @@ namespace Sidorov_4ISiP_523_UP_2.Pages
             MainWindow.user = loginTry;
             NavigationService.Navigate(new FunctionFrame());
 
+        }
+
+        /// <summary>
+        /// Проверяет заполненность полей
+        /// </summary>
+        /// <returns>Поля заполнены/не заполнены</returns>
+        private bool IsFieldsFilled()
+        {
+            if (string.IsNullOrWhiteSpace(LoginTB.Text) || string.IsNullOrWhiteSpace(PasswordTB.Password))
+            {
+                MessageBox.Show("Поля не должны быть пустыми");
+                return false;
+            }
+            else
+            {
+                return true;
+            }
         }
 
         private void ContinueBtn_Click(object sender, RoutedEventArgs e)

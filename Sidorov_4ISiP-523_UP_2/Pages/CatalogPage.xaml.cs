@@ -21,8 +21,8 @@ namespace Sidorov_4ISiP_523_UP_2.Pages
     public partial class CatalogPage : Page
     {
         private static List<Products_> products = Core.Context.Products_.ToList();
-        private static List<string> saleFilters = new List<string>() { "Все диапазоны", "0-11,99%", "12-18,99%", "19% и более" };
-        private static List<string> sortOptions = new List<string>() { "Количеству на складе", "Цене", "Скидке" };
+        private static List<string> manufacturerFilters = new List<string>() { "Все производители" };
+        private static List<string> sortOptions = new List<string>() { "Количеству на складе (убыв.)", "Количеству на складе (возр.)", "Цене (убыв.)", "Цене (возр.)", "Скидке (убыв.)", "Скидке (возр.)" };
         private bool productEditing = false;
         public CatalogPage()
         {
@@ -40,8 +40,9 @@ namespace Sidorov_4ISiP_523_UP_2.Pages
                 CreateProductBtn.Visibility = Visibility.Collapsed;
             }
             ProductsLB.ItemsSource = products;
-            SaleFilterCB.ItemsSource = saleFilters;
-            SaleFilterCB.SelectedIndex = 0;
+            manufacturerFilters.InsertRange(1, Core.Context.Suppliers_.Select(s => s.Name));
+            ManufacturerFilterCB.ItemsSource = manufacturerFilters;
+            ManufacturerFilterCB.SelectedIndex = 0;
             SortCb.ItemsSource = sortOptions;
             SortCb.SelectedIndex = 0;
         }
@@ -56,29 +57,22 @@ namespace Sidorov_4ISiP_523_UP_2.Pages
             Search();
         }
 
-        private void SaleFilterCB_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        private void ManufacturerFilterCB_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             Search();
         }
 
+        /// <summary>
+        /// Применяет настройки поиска/фильтрации/сортировки к списку товаров
+        /// </summary>
         public void Search()
         {
             var filteredProducts = products;
-            if (SaleFilterCB != null)
+            if (ManufacturerFilterCB != null)
             {
-                switch (SaleFilterCB.SelectedItem)
+                if (ManufacturerFilterCB.SelectedItem.ToString() != "Все производители")
                 {
-                    case "0-11,99%":
-                        filteredProducts = filteredProducts.Where(p => p.Sale < 12).ToList();
-                        break;
-                    case "12-18,99%":
-                        filteredProducts = filteredProducts.Where(p => p.Sale < 19).ToList();
-                        break;
-                    case "19% и более":
-                        filteredProducts = filteredProducts.Where(p => p.Sale >= 19).ToList();
-                        break;
-                    default:
-                        break;
+                    filteredProducts = filteredProducts.Where(p => p.Manufacturers_.Name == ManufacturerFilterCB.SelectedItem.ToString()).ToList();
                 }
             }
 
@@ -100,14 +94,23 @@ namespace Sidorov_4ISiP_523_UP_2.Pages
             {
                 switch (SortCb.SelectedItem)
                 {
-                    case "Количеству на складе":
+                    case "Количеству на складе (убыв.)":
                         filteredProducts = filteredProducts.OrderByDescending(p => p.StockAmount).ToList();
                         break;
-                    case "Цене":
-                        filteredProducts = filteredProducts.OrderBy(p => p.FinalPrice).ToList();
+                    case "Количеству на складе (возр.)":
+                        filteredProducts = filteredProducts.OrderBy(p => p.StockAmount).ToList();
                         break;
-                    case "Скидке":
+                    case "Цене (убыв.)":
+                        filteredProducts = filteredProducts.OrderByDescending(p => p.Price).ToList();
+                        break;
+                    case "Цене (возр.)":
+                        filteredProducts = filteredProducts.OrderBy(p => p.Price).ToList();
+                        break;
+                    case "Скидке (убыв.)":
                         filteredProducts = filteredProducts.OrderByDescending(p => p.Sale).ToList();
+                        break;
+                    case "Скидке (возр.)":
+                        filteredProducts = filteredProducts.OrderBy(p => p.Sale).ToList();
                         break;
                 }
             }
@@ -115,6 +118,9 @@ namespace Sidorov_4ISiP_523_UP_2.Pages
             ProductsLB.ItemsSource = filteredProducts;
         }
 
+        /// <summary>
+        /// Получение актуальных данных из БД
+        /// </summary>
         public void UpdateItems()
         {
             products = Core.Context.Products_.ToList();
@@ -134,6 +140,10 @@ namespace Sidorov_4ISiP_523_UP_2.Pages
             CreateProductWindow();
         }
 
+        /// <summary>
+        /// Открывает окно редактирования товара
+        /// </summary>
+        /// <param name="product">Товар для редактирования (null для создания нового)</param>
         public void CreateProductWindow(Products_ product = null)
         {
             if (productEditing)

@@ -22,8 +22,8 @@
             <Label Content="Сортировать по: " VerticalAlignment="Center" Margin="5 0 0 0" />
             <ComboBox x:Name="SortCb" Width="180" SelectionChanged="SortCb_SelectionChanged"/>
 
-            <Label Content="Скидка: " VerticalAlignment="Center" Margin="5 0 0 0" />
-            <ComboBox x:Name="SaleFilterCB" Width="180" SelectionChanged="SaleFilterCB_SelectionChanged"/>
+            <Label Content="Производитель: " VerticalAlignment="Center" Margin="5 0 0 0" />
+            <ComboBox x:Name="ManufacturerFilterCB" Width="180" SelectionChanged="ManufacturerFilterCB_SelectionChanged"/>
 
             <Button x:Name="CreateProductBtn" Content="Добавить товар" Margin="10 0" Click="CreateProductBtn_Click"/>
 
