@@ -44,7 +44,7 @@ namespace Sidorov_4ISiP_523_UP_2.Pages
                 }
                 else
                 {
-                    OrdersBtn.Visibility = Visibility.Visible;
+                    OrdersBtn.Visibility = Visibility.Collapsed;
 
                 }
             }
