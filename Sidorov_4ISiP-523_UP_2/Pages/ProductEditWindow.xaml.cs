@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Microsoft.Win32;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -22,6 +23,10 @@ namespace Sidorov_4ISiP_523_UP_2.Pages
         private readonly List<ProductsCategories_> productCategories = Core.Context.ProductsCategories_.ToList();
         private bool saved = false;
 
+        /// <summary>
+        /// Конструктор страницы редактирования товара. Заполняет поля данными
+        /// </summary>
+        /// <param name="product">Товар для редактирования</param>
         public ProductEditWindow(Products_ product)
         {
             InitializeComponent();
@@ -68,11 +73,19 @@ namespace Sidorov_4ISiP_523_UP_2.Pages
             DataChanged();
         }
 
+        /// <summary>
+        /// Событие изменения данных
+        /// </summary>
         private void DataChanged()
         {
             saved = false;
         }
 
+        /// <summary>
+        /// Проверка и сохранение изменений
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void SaveBtn_Click(object sender, RoutedEventArgs e)
         {
 
@@ -163,26 +176,37 @@ namespace Sidorov_4ISiP_523_UP_2.Pages
             }
         }
 
+        /// <summary>
+        /// Смена изображения товара
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void ChangePhoto_Click(object sender, RoutedEventArgs e)
         {
-            var dialog = new Microsoft.Win32.OpenFileDialog()
+            OpenFileDialog openFileDialog = new OpenFileDialog();
+            openFileDialog.Filter = "Image Files (*.jpg;*.jpeg;*.png;*.bmp)|*.jpg;*.jpeg;*.png;*.bmp";
+            if (openFileDialog.ShowDialog() == true)
             {
-                Multiselect = false,
-                Filter = "Файлы изображения|*.png;*.jpg"
-            };
 
-            if (dialog.ShowDialog() == true)
-            {
-                string name = dialog.FileName;
-                string folder = Path.Combine(Environment.CurrentDirectory + "\\Images\\Toys", Path.GetFileName(name));
-                File.Copy(dialog.FileName, folder, true);
-                _product.Image = Path.GetFileName(name);
-                ImageTB.Text = _product.Image;
-                Core.Context.SaveChanges();
-                DataContext = _product;
+                string imagesFolderPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Images\\Toys");
+
+                if (!Directory.Exists(imagesFolderPath))
+                {
+                    Directory.CreateDirectory(imagesFolderPath);
+                }
+
+                string savePath = Path.Combine(imagesFolderPath, openFileDialog.SafeFileName);
+
+                File.Copy(openFileDialog.FileName, savePath, true);
+                ImageTB.Text = openFileDialog.SafeFileName;
             }
         }
 
+        /// <summary>
+        /// Удаление товара
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void DeleteBtn_Click(object sender, RoutedEventArgs e)
         {
             var response = MessageBox.Show("Вы точно хотите удалить товар?", "Удаление товара", MessageBoxButton.OKCancel);

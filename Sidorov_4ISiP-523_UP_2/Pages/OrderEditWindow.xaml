@@ -15,7 +15,7 @@
 
             <StackPanel Orientation="Horizontal" Margin="0 5">
                 <TextBlock Text="Статус заказа:"/>
-                <ComboBox x:Name="OrderStatusesCB" Width="120" DisplayMemberPath="Status" Margin="5 0 10 0"
+                <ComboBox x:Name="OrderStatusesCB" Width="120" DisplayMemberPath="Name" Margin="5 0 10 0"
                   SelectionChanged="OrderStatusesCB_SelectionChanged"/>
             </StackPanel>
 

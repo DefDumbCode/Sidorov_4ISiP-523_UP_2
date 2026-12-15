@@ -23,7 +23,7 @@
             <ComboBox x:Name="SortCb" Width="180" SelectionChanged="SortCb_SelectionChanged"/>
 
             <Label Content="Скидка: " VerticalAlignment="Center" Margin="5 0 0 0" />
-            <ComboBox x:Name="DiscountFilterCB" Width="180" SelectionChanged="DiscountFilterCB_SelectionChanged"/>
+            <ComboBox x:Name="SellerFilterCB" Width="180" SelectionChanged="SellerFilterCB_SelectionChanged"/>
 
             <Button x:Name="CreateProductBtn" Content="Добавить товар" Margin="10 0" Click="CreateProductBtn_Click"/>
 

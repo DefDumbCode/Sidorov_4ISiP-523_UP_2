@@ -25,8 +25,14 @@ namespace Sidorov_4ISiP_523_UP_2.Pages
         {
             InitializeComponent();
             MainFunctionFrame.NavigationService.Navigate(new CatalogPage());
+            Application.Current.MainWindow.Title = "Каталог товаров";
         }
 
+        /// <summary>
+        /// При загрузке задает доступный пользователю функционал
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void Page_Loaded(object sender, RoutedEventArgs e)
         {
             if(MainWindow.user != null)
@@ -48,17 +54,20 @@ namespace Sidorov_4ISiP_523_UP_2.Pages
 
         private void LoginBtn_Click(object sender, RoutedEventArgs e)
         {
-            NavigationService.Navigate(new AuthPage());
+            NavigationService.Navigate(new AuthPage()); 
+            Application.Current.MainWindow.Title = "Авторизация";
         }
 
         private void ProductsBtn_Click(object sender, RoutedEventArgs e)
         {
             MainFunctionFrame.Navigate(new CatalogPage());
+            Application.Current.MainWindow.Title = "Каталог товаров";
         }
 
         private void OrdersBtn_Click(object sender, RoutedEventArgs e)
         {
             MainFunctionFrame.Navigate(new OrdersPage());
+            Application.Current.MainWindow.Title = "Страница заказов";
         }
     }
 }

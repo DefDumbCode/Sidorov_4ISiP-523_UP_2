@@ -25,6 +25,11 @@ namespace Sidorov_4ISiP_523_UP_2.Pages
         private readonly List<PickupPoints_> pvzs = Core.Context.PickupPoints_.ToList();
         private readonly List<OrderStatuses_> orderStatuses = Core.Context.OrderStatuses_.ToList();
         private bool saved = false;
+
+        /// <summary>
+        /// Конструктор страницы редактирования заказа. Заполняет поля данными при наличии
+        /// </summary>
+        /// <param name="order">Заказ для редактирования</param>
         public OrderEditWindow(Orders_ order)
         {
             InitializeComponent();
@@ -76,11 +81,19 @@ namespace Sidorov_4ISiP_523_UP_2.Pages
             OrderDatePicker.DisplayDateEnd = DeliverDatePicker.SelectedDate;
         }
 
+        /// <summary>
+        /// Событие изменения данных
+        /// </summary>
         private void DataChanged()
         {
             saved = false;
         }
 
+        /// <summary>
+        /// Проверка и сохранение изменений
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void SaveBtn_Click(object sender, RoutedEventArgs e)
         {
             if (string.IsNullOrWhiteSpace(CodeTB.Text) ||
@@ -135,6 +148,11 @@ namespace Sidorov_4ISiP_523_UP_2.Pages
             }
         }
 
+        /// <summary>
+        /// Удаление заказа
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void DeleteBtn_Click(object sender, RoutedEventArgs e)
         {
             var response = MessageBox.Show("Вы точно хотите удалить товар?", "Удаление товара", MessageBoxButton.OKCancel);
