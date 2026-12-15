@@ -9,7 +9,9 @@
         Closing="Window_Closing">
     <Grid>
         <StackPanel Margin="20">
-
+            <TextBlock Text="Артикул заказа:"/>
+            <TextBox x:Name="ArticleTB" TextChanged="CodeTB_TextChanged"/>
+            
             <TextBlock Text="Код получения:"/>
             <TextBox x:Name="CodeTB" TextChanged="CodeTB_TextChanged"/>
 
