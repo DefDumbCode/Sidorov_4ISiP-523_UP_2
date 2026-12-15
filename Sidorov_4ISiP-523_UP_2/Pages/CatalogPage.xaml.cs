@@ -138,7 +138,7 @@ namespace Sidorov_4ISiP_523_UP_2.Pages
 
         private void ProductsLB_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
-            if(MainWindow.user.RoleID == 1)
+            if(MainWindow.user?.RoleID == 1)
             {
                 CreateProductWindow(ProductsLB.SelectedItem as Products_);
             }
