@@ -7,6 +7,9 @@ using System.Threading.Tasks;
 
 namespace Sidorov_4ISiP_523_UP_2
 {
+    /// <summary>
+    /// Класс отображения некоторых элементов товара
+    /// </summary>
     public partial class Products_
     {
         public string PicturePath { get

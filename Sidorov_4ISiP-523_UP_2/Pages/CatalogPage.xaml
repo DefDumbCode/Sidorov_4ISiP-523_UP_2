@@ -60,7 +60,8 @@
                             <TextBlock Text="{Binding Manufacturers_.Name, StringFormat=Производитель: {0}}"/>
                             <TextBlock Text="{Binding Suppliers_.Name, StringFormat=Поставщик: {0}}"/>
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="{Binding Price, StringFormat=Цена: {0}}">
+                                <TextBlock Text="Цена: "/>
+                                <TextBlock Text="{Binding Price}">
                                     <TextBlock.Style>
                                         <Style TargetType="TextBlock">
                                             <Setter Property="Foreground" Value="Black"/>
