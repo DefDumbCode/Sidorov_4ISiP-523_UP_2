@@ -129,6 +129,12 @@ namespace Sidorov_4ISiP_523_UP_2.Pages
                 return;
             }
 
+            if (amount < 0)
+            {
+                MessageBox.Show("Количество не может быть отрицательным!");
+                return;
+            }
+
             if (sale < 0 || sale >= 100)
             {
                 MessageBox.Show("Скидка не может быть отрицательной или больше 100%!");
