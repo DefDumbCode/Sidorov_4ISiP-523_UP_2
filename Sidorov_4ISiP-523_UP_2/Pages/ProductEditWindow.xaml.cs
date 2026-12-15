@@ -1,10 +1,12 @@
-﻿using System;
+﻿using Microsoft.Win32;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Navigation;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace Sidorov_4ISiP_523_UP_2.Pages
 {
@@ -181,20 +183,22 @@ namespace Sidorov_4ISiP_523_UP_2.Pages
         /// <param name="e"></param>
         private void ChangePhoto_Click(object sender, RoutedEventArgs e)
         {
-            var dialog = new Microsoft.Win32.OpenFileDialog()
+            OpenFileDialog openFileDialog = new OpenFileDialog();
+            openFileDialog.Filter = "Image Files (*.jpg;*.jpeg;*.png;*.bmp)|*.jpg;*.jpeg;*.png;*.bmp";
+            if (openFileDialog.ShowDialog() == true)
             {
-                Multiselect = false,
-                Filter = "Файлы изображения|*.png;*.jpg"
-            };
 
-            if (dialog.ShowDialog() == true)
-            {
-                string name = dialog.FileName;
-                string folder = Path.Combine(Environment.CurrentDirectory + "\\Images", Path.GetFileName(name));
-                File.Copy(dialog.FileName, folder, true);
-                _product.PhotoPath = Path.GetFileName(name);
-                Core.Context.SaveChanges();
-                DataContext = _product;
+                string imagesFolderPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Images\\Bikes");
+
+                if (!Directory.Exists(imagesFolderPath))
+                {
+                    Directory.CreateDirectory(imagesFolderPath);
+                }
+
+                string savePath = Path.Combine(imagesFolderPath, openFileDialog.SafeFileName);
+
+                File.Copy(openFileDialog.FileName, savePath, true);
+                PhotoPathTB.Text = openFileDialog.SafeFileName;
             }
         }
 

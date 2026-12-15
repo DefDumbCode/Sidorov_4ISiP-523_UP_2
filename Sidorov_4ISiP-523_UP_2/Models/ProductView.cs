@@ -7,15 +7,18 @@ using System.Threading.Tasks;
 
 namespace Sidorov_4ISiP_523_UP_2
 {
+    /// <summary>
+    /// Класс для отображения некоторых элементов товаров
+    /// </summary>
     public partial class Products_
     {
         public string PicturePath { get
             {
                 if (string.IsNullOrWhiteSpace(PhotoPath))
                 {
-                    return $"{Environment.CurrentDirectory}/Images/Bikes/picture.png";
+                    return $"{Environment.CurrentDirectory}/Images/Bicycles/picture.png";
                 }
-                return $"{Environment.CurrentDirectory}/Images/Bikes/{PhotoPath}";
+                return $"{Environment.CurrentDirectory}/Images/Bicycles/{PhotoPath}";
             } 
         }
 

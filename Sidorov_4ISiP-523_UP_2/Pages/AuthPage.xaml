@@ -16,7 +16,7 @@
         </Grid.ColumnDefinitions>
 
         <StackPanel Grid.Column="1" VerticalAlignment="Center">
-            <Label Content="Авторизация" HorizontalContentAlignment="Center" FontSize="24"/>
+            <Image Width="100" Height="100" Source="/Images/icon.png"/>
 
             <TextBlock Text="Логин" Margin="10 5"/>
             <TextBox x:Name="LoginTB" Margin="10 5"/>

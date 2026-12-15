@@ -24,6 +24,7 @@ namespace Sidorov_4ISiP_523_UP_2.Pages
         public AuthPage()
         {
             InitializeComponent();
+            Application.Current.MainWindow.Title = "Авторизация";
         }
 
         private void LoginBtn_Click(object sender, RoutedEventArgs e)

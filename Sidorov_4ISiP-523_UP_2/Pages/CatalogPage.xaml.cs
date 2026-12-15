@@ -22,7 +22,7 @@ namespace Sidorov_4ISiP_523_UP_2.Pages
     {
         private static List<Products_> products = Core.Context.Products_.ToList();
         private static List<string> saleFilters = new List<string>() { "Все диапазоны", "0-11,99%", "12-18,99%", "19% и более" };
-        private static List<string> sortOptions = new List<string>() { "Количеству на складе", "Цене", "Скидке" };
+        private static List<string> sortOptions = new List<string>() { "Количеству на складе (убыв.)", "Количеству на складе (возр.)", "Цене (убыв.)", "Цене (возр.)", "Скидке (убыв.)", "Скидке (возр.)" };
         private bool productEditing = false;
         public CatalogPage()
         {
@@ -103,14 +103,23 @@ namespace Sidorov_4ISiP_523_UP_2.Pages
             {
                 switch (SortCb.SelectedItem)
                 {
-                    case "Количеству на складе":
+                    case "Количеству на складе (убыв.)":
                         filteredProducts = filteredProducts.OrderByDescending(p => p.StockAmount).ToList();
                         break;
-                    case "Цене":
-                        filteredProducts = filteredProducts.OrderBy(p => p.FinalPrice).ToList();
+                    case "Количеству на складе (возр.)":
+                        filteredProducts = filteredProducts.OrderBy(p => p.StockAmount).ToList();
                         break;
-                    case "Скидке":
+                    case "Цене (убыв.)":
+                        filteredProducts = filteredProducts.OrderByDescending(p => p.Price).ToList();
+                        break;
+                    case "Цене (возр.)":
+                        filteredProducts = filteredProducts.OrderBy(p => p.Price).ToList();
+                        break;
+                    case "Скидке (убыв.)":
                         filteredProducts = filteredProducts.OrderByDescending(p => p.Sale).ToList();
+                        break;
+                    case "Скидке (возр.)":
+                        filteredProducts = filteredProducts.OrderBy(p => p.Sale).ToList();
                         break;
                 }
             }
