@@ -115,7 +115,11 @@ namespace Sidorov_4ISiP_523_UP_2.Pages
                 return;
             }
 
-            _order.ID = _orderId;
+            if (_isNewOrder)
+            {
+                _order.ID = _orderId;
+
+            }
             _order.Article = ArticleTB.Text;
             _order.OrderDate = OrderDatePicker.SelectedDate ?? DateTime.Now;
             _order.DeliverDate = DeliverDatePicker.SelectedDate ?? DateTime.Now.AddDays(14);
